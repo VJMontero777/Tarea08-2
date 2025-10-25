@@ -1,0 +1,143 @@
+/* ====== Fuente Pro (Google Fonts) ====== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#0d63ff;        /* azul sólido */
+  --accent-2:#00b4d8;      /* azul verdoso para gradientes */
+  --muted:#6b7280;
+  --text:#0f172a;
+  --ring:#93c5fd;          /* azul clarito del focus ring */
+  --shadow:0 10px 28px rgba(16,24,40,.08);
+  --radius:18px;
+}
+
+*{ box-sizing:border-box }
+html,body{
+  margin:0; padding:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;
+}
+
+/* ====== Cabecera ====== */
+header{
+  padding:32px 22px 10px; text-align:center;
+}
+h1{
+  margin:0 0 6px; font-weight:800; color:var(--accent); letter-spacing:.2px;
+}
+header p{ margin:0; color:var(--muted) }
+
+/* ====== Grid ====== */
+.grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:24px;
+  padding:22px; max-width:1100px; margin:0 auto 28px;
+}
+@media (max-width:900px){ .grid{ grid-template-columns:1fr } }
+
+/* ====== Card ====== */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+  border:1px solid #eef2f7;
+}
+h2{ margin:0 0 14px }
+
+/* ====== Uploader + Controles ====== */
+.uploader{
+  display:flex; gap:12px; align-items:center; margin-bottom:14px; flex-wrap:wrap;
+}
+input[type="file"]{
+  padding:9px 10px; background:#f1f5f9; border-radius:10px; border:1px dashed #cbd5e1;
+  color:#1f2937;
+}
+input[type="file"]::file-selector-button{
+  border:0; border-radius:8px; padding:8px 12px; margin-right:10px;
+  background:#e2e8f0; cursor:pointer; font-weight:600; color:#0f172a;
+}
+input[type="file"]:focus{ outline:3px solid var(--ring) }
+
+/* ====== Botones ====== */
+.btn{
+  padding:10px 14px; border:none; border-radius:12px; cursor:pointer;
+  background:linear-gradient(90deg, var(--accent), var(--accent-2)); color:#fff; font-weight:700;
+  transition:transform .08s ease, filter .15s ease, box-shadow .15s ease;
+  box-shadow:0 6px 16px rgba(13,99,255,.18);
+}
+.btn:hover{ filter:brightness(1.03) }
+.btn:active{ transform:translateY(1px) }
+.btn:focus{ outline:3px solid var(--ring); outline-offset:2px }
+.btn[disabled]{ opacity:.55; cursor:not-allowed; box-shadow:none }
+
+.btn--ghost{
+  background:#ffffff; color:var(--accent); border:1px solid #c7d2fe;
+  box-shadow:none;
+}
+.btn--ghost:hover{ background:#f8fafc }
+
+/* ====== Split columnas ====== */
+.split{ display:grid; grid-template-columns:1fr 1fr; gap:18px }
+@media (max-width:900px){ .split{ grid-template-columns:1fr } }
+
+/* ====== Tarjetas de entrada ====== */
+.preview, .webcam{
+  background:#f8fafc; border-radius:14px; padding:14px;
+  display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center;
+  min-height:320px; border:1px solid #e5e7eb;
+}
+
+#img-preview{
+  max-width:100%; max-height:280px;
+  border-radius:12px; box-shadow:var(--shadow);
+  object-fit:contain; background:#fff;
+}
+
+video{
+  width:100%; max-height:280px; object-fit:cover;
+  border-radius:12px; background:#000; box-shadow:var(--shadow);
+  border:1px solid #0b2447;
+}
+.controls{ display:flex; gap:10px }
+
+.toggle{ display:flex; align-items:center; gap:8px; color:var(--muted) }
+
+/* ====== Estado del modelo ====== */
+.status{
+  padding:10px 12px; background:#eef6ff; border-radius:999px;
+  display:inline-flex; align-items:center; gap:8px; margin-bottom:14px;
+  color:#1e293b; border:1px solid #dbeafe; font-weight:600;
+}
+.status::before{
+  content:""; width:9px; height:9px; border-radius:50%; background:#22c55e; display:inline-block;
+}
+
+/* ====== Resultados (lista + barras) ====== */
+.results{ display:flex; flex-direction:column; gap:12px }
+.pred{ display:flex; align-items:center; gap:12px }
+.pred .label{ width:220px; min-width:220px; font-weight:600; color:#111827 }
+
+.bar-wrap{
+  flex:1; background:#e5e7eb; border-radius:999px; overflow:hidden; height:14px;
+  position:relative;
+}
+.bar{
+  height:100%;
+  background:linear-gradient(90deg, var(--accent), var(--accent-2));
+  width:0%;
+  transition:width .45s cubic-bezier(.22,.61,.36,1);
+  box-shadow:inset 0 0 8px rgba(255,255,255,.35);
+}
+.perc{ width:76px; text-align:right; font-variant-numeric:tabular-nums; color:#0f172a }
+
+/* ====== Footer ====== */
+footer{ padding:10px 18px 30px; text-align:center; color:var(--muted) }
+
+/* ====== Gráfico Top-3 ====== */
+.chart-wrap{
+  margin-top:10px; background:#f8fafc; border-radius:12px; padding:12px;
+  box-shadow:var(--shadow); border:1px solid #e5e7eb;
+}
